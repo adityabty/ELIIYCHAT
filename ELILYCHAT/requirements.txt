@@ -1,0 +1,7 @@
+
+python-telegram-bot==22.7
+motor
+pymongo
+dnspython
+python-dotenv
+httpx
