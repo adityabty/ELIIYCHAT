@@ -1,3 +1,4 @@
+from pathlib import Path
 
 from telegram import Update
 from telegram.constants import ChatType
@@ -21,10 +22,8 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     await save_user(user)
     await save_group(chat)
 
-    # Deliver pending join-request notifications in private DM
     if chat.type == ChatType.PRIVATE:
         requests = await pending_requests(user.id)
-
         for item in requests:
             try:
                 await context.bot.send_message(
@@ -52,15 +51,25 @@ async def start(update: Update, context: ContextTypes.DEFAULT_TYPE):
     keyboard = private_menu(context.bot.username)
 
     try:
-        with open(START_IMAGE, "rb") as photo:
+        image = (START_IMAGE or "").strip()
+
+        if image.startswith(("https://", "http://")):
             await message.reply_photo(
-                photo=photo,
+                photo=image,
                 caption=caption,
                 reply_markup=keyboard
             )
-    except (OSError, TypeError):
+        else:
+            with open(Path(image), "rb") as photo:
+                await message.reply_photo(
+                    photo=photo,
+                    caption=caption,
+                    reply_markup=keyboard
+                )
+
+    except Exception as error:
+        print(f"Start image error: {error}")
         await message.reply_text(
             caption,
             reply_markup=keyboard
         )
-      

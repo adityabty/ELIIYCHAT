@@ -1,12 +1,11 @@
-
-from database.mongodb import db
+from database import mongodb
 
 
 async def save_user(user):
-    if db is None or user is None:
+    if mongodb.db is None or user is None:
         return
 
-    await db.users.update_one(
+    await mongodb.db.users.update_one(
         {"_id": user.id},
         {"$set": {
             "name": user.full_name,
@@ -17,7 +16,6 @@ async def save_user(user):
 
 
 async def total_users():
-    if db is None:
+    if mongodb.db is None:
         return 0
-    return await db.users.count_documents({})
-  
+    return await mongodb.db.users.count_documents({})

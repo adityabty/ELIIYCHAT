@@ -1,12 +1,15 @@
-
-from database.mongodb import db
+from telegram.constants import ChatType
+from database import mongodb
 
 
 async def save_group(chat):
-    if db is None or chat is None:
+    if mongodb.db is None or chat is None:
         return
 
-    await db.groups.update_one(
+    if chat.type not in (ChatType.GROUP, ChatType.SUPERGROUP):
+        return
+
+    await mongodb.db.groups.update_one(
         {"_id": chat.id},
         {"$set": {
             "title": chat.title,
@@ -17,7 +20,6 @@ async def save_group(chat):
 
 
 async def total_groups():
-    if db is None:
+    if mongodb.db is None:
         return 0
-    return await db.groups.count_documents({})
-  
+    return await mongodb.db.groups.count_documents({})

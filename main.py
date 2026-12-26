@@ -21,6 +21,10 @@ from handlers.start import start
 from handlers.callbacks import callbacks
 from handlers.group import group_message
 from handlers.join_requests import join_request
+from handlers.admin import (
+    broadcast_command, xo_command,
+    new4_command, new5_command
+)
 
 
 logging.basicConfig(
@@ -97,6 +101,10 @@ def main():
     app.add_handler(CommandHandler("help", help_command))
     app.add_handler(CommandHandler("id", id_command))
     app.add_handler(CommandHandler("stats", stats_command))
+    app.add_handler(CommandHandler("broadcast", broadcast_command))
+    app.add_handler(CommandHandler("xo", xo_command))
+    app.add_handler(CommandHandler("new4", new4_command))
+    app.add_handler(CommandHandler("new5", new5_command))
 
     app.add_handler(CallbackQueryHandler(callbacks))
     app.add_handler(ChatJoinRequestHandler(join_request))
