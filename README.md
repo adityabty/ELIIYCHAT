@@ -25,7 +25,7 @@
 
 1. Clone Repository
 
-git clone https://github.com/YOUR_USERNAME/ELIIYCHAT.git
+git clone https://github.com/adityabty/ELIIYCHAT.git
 cd ELIIYCHAT
 
 2. Install Requirements
